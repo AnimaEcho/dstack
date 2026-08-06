@@ -9,6 +9,16 @@ Target: https://www.jetro.go.jp/en/ (Japan External Trade Organization, the nati
 | ![before](shots/before-hero.jpg) | | |
 | ![after](shots/after-hero.jpg) | | |
 
+## The 37 second version
+
+[![watch](video/poster.jpg)](video/dstack-jetro.mp4)
+
+**[demo/video/dstack-jetro.mp4](video/dstack-jetro.mp4)** &middot; 1920x1080, 37s, 3.5MB, captions burned in, no audio track.
+
+Built with the stack's own video lane: `explainer-video-guide` for structure, `motion-designer` for the scene plan, `remotion-best-practices` for the build, `ffmpeg` for delivery. It follows the rules in the motion base rather than describing them: verdict inside 3 seconds, one idea per scene at 3.6 to 5.4 seconds each, a 9 frame stagger so six findings land in about 500ms, one easing curve throughout, captions at two lines inside the safe margin, and every `interpolate` clamped at both ends.
+
+Source is in [`/video`](../video). `npx remotion studio src/index.ts` to open it.
+
 ## What design-review found
 
 Score: **5/10.** Competent institutional site. Renders correctly, nothing embarrassing, and almost nothing decided. The two accessibility items are blockers, not polish.

@@ -86,6 +86,8 @@ That copies the skills into `~/.claude/skills/`, the commands into `~/.claude/co
 |---|---|
 | ![before](demo/shots/before-hero.jpg) | ![after](demo/shots/after-hero.jpg) |
 
+There is also a **[37 second walkthrough](demo/video/dstack-jetro.mp4)**, built with the stack's own video lane (Remotion, captions burned in, no audio track). Source in [`/video`](video).
+
 The review found an empty H1 (the page's only `<h1>` is the cookie banner title), pinch zoom disabled via `user-scalable=no`, 37 of 68 touch targets under 44px, all 65 transitions on the browser default `ease`, no reduced motion rule anywhere, and 17 unsystematic spacing values. The ship gate then caught three violations in the rebuild itself and those were fixed too.
 
 ## How the skills fit together

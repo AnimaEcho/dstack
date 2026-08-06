@@ -1,0 +1,9 @@
+{
+  "name": "dstack-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render DstackJetro out/dstack-jetro.mp4"
+  }
+}
