@@ -8,7 +8,7 @@ Target: https://www.jetro.go.jp/en/ (Japan External Trade Organization, the nati
 |---|---|
 | ![before](shots/before-hero.jpg) | ![after](shots/after-hero.jpg) |
 
-## The 37 second version
+## The 45 second version
 
 [![watch](video/poster.jpg)](video/dstack-jetro.mp4)
 
