@@ -4,10 +4,9 @@ A real site, audited and rebuilt with dstack. Every number below was measured in
 
 Target: https://www.jetro.go.jp/en/ (Japan External Trade Organization, the national trade and investment agency), reviewed 2026-08-07 at 1440x900.
 
-| | Before | After |
-|---|---|---|
-| ![before](shots/before-hero.jpg) | | |
-| ![after](shots/after-hero.jpg) | | |
+| Before | After |
+|---|---|
+| ![before](shots/before-hero.jpg) | ![after](shots/after-hero.jpg) |
 
 ## The 37 second version
 
