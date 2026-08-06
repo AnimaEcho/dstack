@@ -1,0 +1,26 @@
+{
+  "name": "dstack",
+  "description": "The design stack for Claude Code. Review, improve, animate, systematize, and ship interfaces with the eye of a product designer with 16 years of experience. Six core skills plus a bundled animation and video lane, backed by a searchable base of 624 practices, so every finding cites a rule and fixes with a number.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Carlos Lastres"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "design-review",
+    "animation",
+    "motion",
+    "remotion",
+    "video",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "deslop",
+    "craft"
+  ],
+  "commands": "./.claude/commands",
+  "skills": "./.claude/skills/"
+}

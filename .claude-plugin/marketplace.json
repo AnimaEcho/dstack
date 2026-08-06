@@ -1,0 +1,39 @@
+{
+  "name": "dstack",
+  "id": "dstack",
+  "owner": {
+    "name": "Carlos Lastres"
+  },
+  "metadata": {
+    "description": "The design stack for Claude Code. Review, improve, animate, systematize, and ship interfaces. Cites a rule, fixes with a number.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dstack",
+      "source": "./",
+      "displayName": "dstack",
+      "description": "Six design skills that share one bar and one knowledge engine: review, improve, motion, system, ship, and a router. Bundles a full animation and video lane (GSAP, Motion, Lenis, Remotion, ffmpeg) and a searchable base of 504 craft practices, 80 motion practices, and 40 style recipes.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Carlos Lastres"
+      },
+      "license": "MIT",
+      "keywords": [
+        "design",
+        "ui",
+        "ux",
+        "design-review",
+        "animation",
+        "motion",
+        "remotion",
+        "video",
+        "design-system",
+        "accessibility",
+        "craft"
+      ],
+      "category": "design",
+      "strict": false
+    }
+  ]
+}
