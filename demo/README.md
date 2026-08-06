@@ -12,9 +12,9 @@ Target: https://www.jetro.go.jp/en/ (Japan External Trade Organization, the nati
 
 [![watch](video/poster.jpg)](video/dstack-jetro.mp4)
 
-**[demo/video/dstack-jetro.mp4](video/dstack-jetro.mp4)** &middot; 1920x1080, 37s, 3.5MB, captions burned in, no audio track.
+**[demo/video/dstack-jetro.mp4](video/dstack-jetro.mp4)** &middot; 1920x1080, 45s, 3.9MB, captions burned in, no audio track.
 
-Built with the stack's own video lane: `explainer-video-guide` for structure, `motion-designer` for the scene plan, `remotion-best-practices` for the build, `ffmpeg` for delivery. It follows the rules in the motion base rather than describing them: verdict inside 3 seconds, one idea per scene at 3.6 to 5.4 seconds each, a 9 frame stagger so six findings land in about 500ms, one easing curve throughout, captions at two lines inside the safe margin, and every `interpolate` clamped at both ends.
+Built with the stack's own video lane: `explainer-video-guide` for structure, `motion-designer` for the scene plan, `remotion-best-practices` for the build, `ffmpeg` for delivery. It follows the rules in the motion base rather than describing them: verdict inside 3 seconds, one idea per scene at 3.4 to 5.4 seconds each, a 9 frame stagger so six findings land in about 500ms, one easing curve throughout, captions at two lines inside the safe margin, and every `interpolate` clamped at both ends.
 
 Source is in [`/video`](../video). `npx remotion studio src/index.ts` to open it.
 
@@ -75,7 +75,11 @@ Feeling: institutional precision. Quietly authoritative, not bureaucratic,
 
 Product world: aizome indigo, washi paper, the hanko seal, trade routes, ports. Tokens are named for it, so `--aizome-700`, `--washi-050`, `--sumi-900`, `--hanko-600` rather than `--gray-700`.
 
-**Signature.** Their world map already existed, buried mid page as decoration behind tiny pins. It got promoted to the structural idea of the hero: trade routes converging on a single red point. It is the only thing on the page that could not belong to another organization.
+**Signature.** Their world map already existed, buried mid page as decoration behind pins with roughly 6px numbers in them. It got promoted to the structural idea of the hero.
+
+The first attempt was abstract bezier curves, which could have belonged to any global company, so it was thrown out. The version that shipped rasterises the real 47 prefecture coastline of Japan (986 rings, 74,779 vertices from the `dataofjapan/land` GeoJSON) into a 566 cell dot matrix, equirectangular with a cos(37N) correction so the country is not stretched. Dot size and opacity come from a distance transform, so cells fade toward the coast. The ten office nodes are real coordinates. Okinawa and Ogasawara are excluded so the mainland stays legible, the same call most Japanese maps make with an inset.
+
+The reveal runs coastline inward on four depth bands, not on 566 individual elements. The first build animated every dot and 566 concurrent transitions silently failed to start, which is also a straight violation of the motion base's own cap of about 20.
 
 | Fix | Before | After |
 |---|---|---|

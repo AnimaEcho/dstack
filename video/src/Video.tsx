@@ -5,13 +5,16 @@ import {
   SceneHook, SceneFindings, SceneH1, SceneIntent,
   SceneReveal, SceneScore, SceneSelfCatch, SceneEnd,
 } from "./scenes/Scenes";
+import { SceneMapOpen, SceneSignature } from "./scenes/JapanMap";
 
-/** Durations in seconds. Every frame number is derived from fps, never hardcoded. */
+/** Durations in seconds. Frame counts are always derived from fps. */
 export const PLAN: { comp: React.FC; secs: number }[] = [
-  { comp: SceneHook,      secs: 3.6 },
+  { comp: SceneMapOpen,   secs: 3.4 },   // cold open: the map draws itself
+  { comp: SceneHook,      secs: 3.4 },   // the verdict, over the real site
   { comp: SceneFindings,  secs: 5.4 },
   { comp: SceneH1,        secs: 4.6 },
-  { comp: SceneIntent,    secs: 4.8 },
+  { comp: SceneIntent,    secs: 4.6 },
+  { comp: SceneSignature, secs: 4.8 },   // why the map is the hero
   { comp: SceneReveal,    secs: 4.2 },
   { comp: SceneScore,     secs: 5.0 },
   { comp: SceneSelfCatch, secs: 4.6 },
@@ -30,7 +33,6 @@ export const DstackJetro: React.FC = () => {
         const dur = Math.round(secs * fps);
         const from = at;
         at += dur;
-        // Each child starts at its own frame 0. No global offsets threaded down.
         return (
           <Sequence key={i} from={from} durationInFrames={dur}>
             <Comp />
