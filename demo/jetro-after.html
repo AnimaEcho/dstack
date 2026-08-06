@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- FIX: pinch zoom restored. Original shipped user-scalable=no, maximum-scale=1 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JETRO | Japan External Trade Organization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- primitives, named for the product world: aizome indigo, washi paper, hanko red ---- */
+  --aizome-900:#0E1B3C;
+  --aizome-800:#152550;
+  --aizome-700:#192F60;   /* their real brand navy, kept */
+  --aizome-500:#3A5490;
+  --aizome-300:#8FA1C6;
+  --washi-000:#FFFFFF;
+  --washi-050:#FAF9F7;    /* warm paper, not #F5F5F5 */
+  --washi-100:#F1EFEA;
+  --washi-200:#E2DFD8;
+  --sumi-900:#1C1A17;     /* warm near black, not #333 */
+  --sumi-600:#5B564E;
+  --hanko-600:#C8102E;
+
+  /* ---- semantics, the only layer components touch ---- */
+  --text-primary:var(--sumi-900);
+  --text-secondary:var(--sumi-600);
+  --text-on-dark:var(--washi-000);
+  --text-on-dark-dim:#C3CCE0;
+  --surface:var(--washi-000);
+  --surface-sunken:var(--washi-050);
+  --surface-inverse:var(--aizome-700);
+  --border:var(--washi-200);
+  --action:var(--aizome-700);
+  --accent:var(--hanko-600);   /* reserved: only ever marks an action or a live signal */
+
+  /* ---- spacing: one 4px scale that skips. Original had 17 arbitrary values ---- */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+  --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+
+  /* ---- type: 5 steps, not 10 ---- */
+  --t-display:clamp(40px,5.2vw,72px);
+  --t-h2:clamp(28px,3vw,40px);
+  --t-h3:20px;
+  --t-body:16px;
+  --t-meta:14px;
+
+  --radius:4px;
+  --radius-lg:8px;
+
+  /* ---- motion: 4 durations, 3 curves. Original had 3 durations and one curve: browser default ease ---- */
+  --dur-fast:150ms;
+  --dur-base:250ms;
+  --dur-slow:400ms;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-in:cubic-bezier(0.4,0,1,1);
+  --ease-in-out:cubic-bezier(0.65,0,0.35,1);
+
+  /* two layer shadow, both under 12% */
+  --shadow:0 1px 2px rgba(28,26,23,.06), 0 8px 24px -8px rgba(28,26,23,.10);
+  --shadow-lift:0 1px 2px rgba(28,26,23,.08), 0 16px 40px -12px rgba(28,26,23,.16);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans",system-ui,sans-serif;
+  font-size:var(--t-body);
+  line-height:1.6;
+  color:var(--text-primary);
+  background:var(--surface);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s5)}
+
+/* FIX: focus ring always visible, 3:1 minimum */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ================= utility bar ================= */
+.util{background:var(--washi-050);border-bottom:1px solid var(--border);font-size:var(--t-meta)}
+.util .wrap{display:flex;justify-content:flex-end;gap:var(--s5);align-items:center}
+.util a{
+  color:var(--text-secondary);text-decoration:none;
+  /* FIX: 14px tall links became 44px targets */
+  min-height:44px;display:inline-flex;align-items:center;
+  transition:color var(--dur-fast) var(--ease-out);
+}
+.util a:hover{color:var(--action)}
+
+/* ================= masthead ================= */
+.masthead{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:var(--s6)}
+.logo{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.logo b{
+  font-family:"Noto Serif",Georgia,serif;font-weight:600;
+  font-size:26px;letter-spacing:-0.015em;color:var(--aizome-700);line-height:1;
+}
+.logo span{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary)}
+nav ul{display:flex;gap:var(--s2);list-style:none}
+nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);
+  font-size:16px;font-weight:500;color:var(--text-primary);text-decoration:none;
+  border-radius:var(--radius);position:relative;
+  transition:background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+nav a:hover{background:var(--washi-050);color:var(--action)}
+nav a::after{
+  content:"";position:absolute;left:var(--s4);right:var(--s4);bottom:8px;height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--dur-base) var(--ease-out);
+}
+nav a:hover::after{transform:scaleX(1)}
+
+/* ================= hero ================= */
+/* Signature: their world map was buried mid page as decoration.
+   Promoted to the hero as the structural idea. Trade routes, not a stock photo. */
+.hero{position:relative;background:var(--aizome-900);color:var(--text-on-dark);overflow:hidden}
+.hero-canvas{position:absolute;inset:0;opacity:1}
+.hero-canvas svg{width:100%;height:100%;display:block}
+/* FIX: real scrim so white type sits on a controlled value, not on raw photo noise */
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(14,27,60,.97) 0%,rgba(14,27,60,.88) 38%,rgba(14,27,60,.30) 72%,rgba(14,27,60,.55) 100%);
+}
+.hero .wrap{position:relative;z-index:2;padding-top:var(--s9);padding-bottom:var(--s9)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--text-on-dark-dim);margin-bottom:var(--s5);
+}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+/* FIX: the page had no h1 with content. Its only h1 was the empty cookie banner title. */
+h1{
+  font-size:var(--t-display);
+  font-weight:700;
+  line-height:1.06;              /* was 1.5 on display type */
+  letter-spacing:-0.028em;       /* was letter-spacing: normal at 68px */
+  max-width:16ch;
+  margin-bottom:var(--s5);
+}
+h1 em{font-style:normal;color:#9FB5E4}
+.lede{
+  font-size:20px;line-height:1.6;color:var(--text-on-dark-dim);
+  max-width:46ch;margin-bottom:var(--s7);
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.btn{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  min-height:52px;padding:0 var(--s6);
+  font-size:16px;font-weight:700;text-decoration:none;border-radius:var(--radius);
+  border:1.5px solid transparent;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-out),
+             background var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out);
+}
+.btn:active{transform:scale(.98)}          /* FIX: press state, works on touch */
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#A80D26}
+.btn-ghost{border-color:rgba(255,255,255,.34);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.6)}
+.btn svg{transition:transform var(--dur-base) var(--ease-out)}
+.btn:hover svg{transform:translateX(3px)}
+
+/* stat strip: the numbers were buried in map pins at 6px. Promoted and made legible. */
+.stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.14);background:rgba(14,27,60,.55);backdrop-filter:blur(2px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);padding-top:var(--s6);padding-bottom:var(--s6)}
+.stat b{
+  display:block;font-size:40px;font-weight:700;line-height:1;
+  letter-spacing:-0.03em;color:#fff;font-variant-numeric:tabular-nums;
+}
+.stat span{display:block;margin-top:var(--s2);font-size:14px;letter-spacing:.04em;color:var(--text-on-dark-dim)}
+
+/* ================= sections ================= */
+section{padding:var(--s10) 0}
+.sunken{background:var(--surface-sunken)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin-bottom:var(--s7)}
+h2{
+  font-size:var(--t-h2);font-weight:700;line-height:1.12;letter-spacing:-0.022em;
+  color:var(--aizome-700);
+}
+.sec-head p{margin-top:var(--s3);color:var(--text-secondary);max-width:52ch}
+.seeall{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  font-size:16px;font-weight:700;color:var(--action);text-decoration:none;white-space:nowrap;
+}
+.seeall svg{transition:transform var(--dur-base) var(--ease-out)}
+.seeall:hover svg{transform:translateX(5px)}
+
+/* news list: was a slab of same weight rows. Now date, kind, headline are three tiers. */
+.news{list-style:none;border-top:1px solid var(--border)}
+.news li{border-bottom:1px solid var(--border)}
+.news a{
+  display:grid;grid-template-columns:112px 132px 1fr auto;gap:var(--s5);align-items:baseline;
+  padding:var(--s5) var(--s3);text-decoration:none;color:inherit;
+  transition:background var(--dur-fast) var(--ease-out),
+             transform var(--dur-base) var(--ease-out);
+}
+.news a:hover{background:var(--washi-000);transform:translateX(6px)}
+.sunken .news a:hover{background:#fff}
+.news time{font-size:var(--t-meta);color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.tag{
+  justify-self:start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--aizome-700);background:var(--washi-100);border:1px solid var(--border);
+  padding:4px 10px;border-radius:2px;
+}
+.news h3{font-size:var(--t-h3);font-weight:500;line-height:1.4;letter-spacing:-0.01em}
+.news a:hover h3{color:var(--action)}
+.news .chev{color:var(--aizome-300);transition:transform var(--dur-base) var(--ease-out)}
+.news a:hover .chev{transform:translateX(4px);color:var(--action)}
+
+/* entry cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.card{
+  position:relative;isolation:isolate;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);
+  text-decoration:none;color:inherit;box-shadow:var(--shadow);
+  transition:transform var(--dur-base) var(--ease-out);
+}
+/* lifted shadow is a stacked layer whose opacity fades. Animating box-shadow repaints every frame. */
+.card::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lift);opacity:0;
+  transition:opacity var(--dur-base) var(--ease-out);
+}
+.card:hover{transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card .num{
+  font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.card h3{font-size:var(--t-h3);font-weight:700;line-height:1.3;letter-spacing:-0.015em;color:var(--aizome-700)}
+.card p{color:var(--text-secondary);font-size:16px;flex:1}
+.card .go{font-size:14px;font-weight:700;color:var(--action);display:inline-flex;align-items:center;gap:6px}
+.card .go svg{transition:transform var(--dur-base) var(--ease-out)}
+.card:hover .go svg{transform:translateX(5px)}
+
+footer{background:var(--aizome-900);color:var(--text-on-dark-dim);padding:var(--s8) 0;font-size:var(--t-meta)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap}
+
+@media (max-width:900px){
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .news a{grid-template-columns:1fr;gap:var(--s2)}
+  nav{display:none}
+}
+
+/* FIX: the original stylesheet had no prefers-reduced-motion rule anywhere.
+   Feedback is kept, travel is removed. */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:150ms !important;scroll-behavior:auto !important}
+  .card:hover{transform:none}
+  .btn:active{transform:none}
+  .news a:hover{transform:none}
+  .btn:hover svg,.news a:hover .chev{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap">
+    <a href="#">About Us</a>
+    <a href="#">Contact Us</a>
+    <a href="#">日本語</a>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="#"><b>JETRO</b><span>Japan External Trade Organization</span></a>
+    <nav>
+      <ul>
+        <li><a href="#">Investing in Japan</a></li>
+        <li><a href="#">Business Opportunities</a></li>
+        <li><a href="#">News &amp; Reports</a></li>
+        <li><a href="#">Offices</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-canvas" aria-hidden="true">
+    <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="tok" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#C8102E" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#C8102E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g stroke="#6E8CC9" stroke-width="1.4" fill="none" opacity=".9">
+        <path d="M980 300 C 800 150, 500 170, 300 250"/>
+        <path d="M980 300 C 820 420, 560 470, 330 430"/>
+        <path d="M980 300 C 1080 180, 1220 190, 1330 260"/>
+        <path d="M980 300 C 1010 430, 1120 500, 1250 500"/>
+        <path d="M980 300 C 880 380, 700 400, 560 360"/>
+      </g>
+      <g fill="#A8BCE4">
+        <circle cx="300" cy="250" r="5"/><circle cx="330" cy="430" r="4"/>
+        <circle cx="1330" cy="260" r="4"/><circle cx="1250" cy="500" r="4"/>
+        <circle cx="560" cy="360" r="4"/>
+      </g>
+      <circle cx="980" cy="300" r="95" fill="url(#tok)"/>
+      <circle cx="980" cy="300" r="7" fill="#E01B38"/>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <p class="eyebrow">Japan&rsquo;s trade and investment agency</p>
+    <h1>Build your business <em>in Japan</em></h1>
+    <p class="lede">Market intelligence, on the ground support, and introductions to Japanese partners. Free, and backed by 76 offices worldwide.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">
+        Start with a consultation
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#">Browse market reports</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>76</b><span>Overseas offices</span></div>
+      <div class="stat"><b>50</b><span>Offices in Japan</span></div>
+      <div class="stat"><b>1958</b><span>Established</span></div>
+      <div class="stat"><b>&yen;0</b><span>Cost to get started</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="sunken">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Where to start</h2>
+        <p>Three routes in, depending on how far along you already are.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <a class="card" href="#">
+        <span class="num">01</span>
+        <h3>Considering the market</h3>
+        <p>Objective market reports, sector data, and case studies from companies that already made the move.</p>
+        <span class="go">Read the research <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card" href="#">
+        <span class="num">02</span>
+        <h3>Ready to set up</h3>
+        <p>Temporary office space, visa and incorporation guidance, and an advisor assigned to your case.</p>
+        <span class="go">See the support <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card" href="#">
+        <span class="num">03</span>
+        <h3>Looking for partners</h3>
+        <p>J&#8209;Bridge introductions to Japanese companies actively seeking overseas collaboration.</p>
+        <span class="go">Find a partner <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>News &amp; events</h2></div>
+      <a class="seeall" href="#">All updates <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <ul class="news">
+      <li><a href="#">
+        <time datetime="2026-07-01">1 Jul 2026</time>
+        <span class="tag">Programme</span>
+        <h3>Applications open for the Japan Entry Acceleration Program 2026</h3>
+        <span class="chev">&rsaquo;</span>
+      </a></li>
+      <li><a href="#">
+        <time datetime="2026-06-24">24 Jun 2026</time>
+        <span class="tag">Report</span>
+        <h3>JETRO Global Trade and Investment Report 2026 published</h3>
+        <span class="chev">&rsaquo;</span>
+      </a></li>
+      <li><a href="#">
+        <time datetime="2026-06-18">18 Jun 2026</time>
+        <span class="tag">Event</span>
+        <h3>Japan&ndash;Indonesia Business Forum convenes in Jakarta</h3>
+        <span class="chev">&rsaquo;</span>
+      </a></li>
+      <li><a href="#">
+        <time datetime="2026-06-09">9 Jun 2026</time>
+        <span class="tag">Announcement</span>
+        <h3>Three cooperation documents signed at the Africa Business Summit</h3>
+        <span class="chev">&rsaquo;</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Japan External Trade Organization</span>
+    <span>Tokyo Head Office &middot; Ark Mori Building, Minato&#8209;ku</span>
+  </div>
+</footer>
+
+</body>
+</html>

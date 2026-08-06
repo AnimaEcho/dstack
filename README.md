@@ -78,6 +78,16 @@ See `ATTRIBUTION.md` for where these came from.
 
 That copies the skills into `~/.claude/skills/`, the commands into `~/.claude/commands/`, and the engine into `~/.claude/dstack/engine/`. Both install paths resolve the engine automatically.
 
+## See it work
+
+[**Demo: jetro.go.jp/en run through the stack**](demo/) — a real government homepage audited and rebuilt. Every finding measured in the live DOM.
+
+| Before | After |
+|---|---|
+| ![before](demo/shots/before-hero.jpg) | ![after](demo/shots/after-hero.jpg) |
+
+The review found an empty H1 (the page's only `<h1>` is the cookie banner title), pinch zoom disabled via `user-scalable=no`, 37 of 68 touch targets under 44px, all 65 transitions on the browser default `ease`, no reduced motion rule anywhere, and 17 unsystematic spacing values. The ship gate then caught three violations in the rebuild itself and those were fixed too.
+
 ## How the skills fit together
 
 ```
