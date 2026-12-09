@@ -13,7 +13,7 @@
       "name": "dstack",
       "source": "./",
       "displayName": "dstack",
-      "description": "Six design skills that share one bar and one knowledge engine: review, improve, motion, system, ship, and a router. Bundles a full animation and video lane (GSAP, Motion, Lenis, Remotion, ffmpeg) and a searchable base of 504 craft practices, 80 motion practices, and 40 style recipes.",
+      "description": "Six MIT-licensed design skills that share one bar and one knowledge engine: review, improve, motion, system, ship, and a router. Backed by a searchable base of 504 craft practices, 80 motion practices, and 40 style recipes (21 Dark Mode, 19 Soft UI / Modern).",
       "version": "1.0.0",
       "author": {
         "name": "Carlos Lastres"

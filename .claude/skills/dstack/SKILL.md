@@ -49,7 +49,7 @@ Read the request, pick one skill, say which one you picked and why in a single l
 |---|---|---|
 | review this, why does this look off, audit the UI, is this good | **design-review** | Scores craft against the practice base. Finds, does not fix. |
 | improve this, make it look professional, polish, modernize, it looks AI generated | **design-improve** | Applies the surgery. Exact values, edits the code. |
-| add animation, make it feel alive, the transitions feel cheap, scroll effects, make a video | **design-motion** | UI motion craft, then hands off to the animation and video lane. |
+| add animation, make it feel alive, the transitions feel cheap, scroll effects, make a video | **design-motion** | UI motion craft, plus handoff to optional external animation/video companions. |
 | set up tokens, extract a design system, our styles are inconsistent, theme this | **design-system** | Builds or extracts the token layer and the rules around it. |
 | ready to ship, final check, does this hold up on mobile and in dark mode | **design-ship** | Pre ship gate across a11y, responsive, dark mode, states, motion. |
 | build a new page or app from scratch | **design-improve**, build mode | Intent first, then construction. |
@@ -61,7 +61,7 @@ Read the request, pick one skill, say which one you picked and why in a single l
 - **"It looks AI generated."** Route to design-improve and go straight to its deslop pass.
 - **A screenshot with no words.** Run design-review.
 - **A request that spans two skills.** Run them in order, review before improve, improve before ship. Announce the order, then go.
-- **Video, Remotion, explainer, or After Effects style work.** Route to design-motion, which owns the handoff into the video skills.
+- **Video, Remotion, explainer, or After Effects style work.** Route to design-motion, which owns the video workflow and integrates with optional external companions when installed.
 
 ### The full stack, in order
 
@@ -75,11 +75,11 @@ When someone asks for everything, or says "run the whole stack":
 
 Report a one line summary per stage rather than dumping each skill's full output.
 
-## What lives in the animation lane
+## Optional external animation & video companions
 
-design-motion owns UI motion. For anything beyond that it hands off to these bundled skills, which ship with dstack:
+`design-motion` owns UI motion directly. For specialized animation libraries or full video pipelines, it can hand off to these optional third-party companion skills if installed separately (not bundled with dstack; see `ATTRIBUTION.md`):
 
-| Skill | For |
+| Optional companion | For |
 |---|---|
 | `awwwards-animations` | GSAP, Motion, Lenis, scroll experiences, premium web animation |
 | `animated-component-libraries` | Magic UI and React Bits, prebuilt animated components |
