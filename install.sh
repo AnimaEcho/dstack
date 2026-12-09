@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # dstack local installer.
-# Copies skills, commands, and the knowledge engine into ~/.claude.
-# Idempotent: re running it overwrites dstack's own files and touches nothing else.
+# Copies dstack's six core skills, commands, and knowledge engine into ~/.claude.
+# Idempotent: re-running it updates dstack's own files and never removes or
+# overwrites third-party skills.
 
 set -euo pipefail
 
@@ -15,14 +16,6 @@ SKILLS=(
   design-motion
   design-system
   design-ship
-  awwwards-animations
-  animated-component-libraries
-  apple-design
-  motion-designer
-  remotion-best-practices
-  remotion-render
-  explainer-video-guide
-  ffmpeg
 )
 
 COMMANDS=(
@@ -47,7 +40,7 @@ rm -rf "${DEST}/dstack/engine"
 cp -R "${SRC}/engine" "${DEST}/dstack/engine"
 echo "  engine    -> ${DEST}/dstack/engine"
 
-# Skills
+# Core skills (dstack-owned only)
 mkdir -p "${DEST}/skills"
 for s in "${SKILLS[@]}"; do
   if [ ! -d "${SRC}/.claude/skills/${s}" ]; then
@@ -90,5 +83,9 @@ Done. Start a new Claude Code session, then try:
 Query the engine directly:
 
   python3 ~/.claude/dstack/engine/dstack.py "modal feels sluggish" --motion
+
+Note: Optional third-party animation/video companion skills (such as Remotion,
+GSAP, or FFmpeg helpers) are not bundled with dstack and can be installed
+separately. See ATTRIBUTION.md for details.
 
 EOF
